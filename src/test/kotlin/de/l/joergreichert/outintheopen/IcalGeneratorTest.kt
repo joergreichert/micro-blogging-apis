@@ -141,6 +141,14 @@ class IcalGeneratorTest {
 
     @Test
     @Disabled
+    fun testGenerateDecember2026IcsFromDataModel() {
+        val events = createDecember2026Events()
+        val actual = events.sortedBy { it.from }.joinToString("\n") { generateEventLink(it) }
+        assertEquals(expected(), actual)
+    }
+
+    @Test
+    @Disabled
     fun testGenerateRecurrentIcsFromDataModel() {
         val events = recurrentEventsMap().entries.sortedBy { it.key }.map { it.value }
         val actual = events.joinToString("\n") { generateEventLink(it) }
@@ -174,10 +182,12 @@ class IcalGeneratorTest {
         events.addAll(createSeptember2026Events())
         events.addAll(createOctober2026Events())
         events.addAll(createNovember2026Events())
+        events.addAll(createDecember2026Events())
         val df = DateTimeFormatter.ofPattern("YYYY-MM-dd HH:mm")
         val eventMap = events.groupBy { df.format(it.from) + "__" + it.title }.toMap()
         val distinctEvents = eventMap.keys.mapNotNull { key -> eventMap[key]?.firstOrNull() }
-        val actual = distinctEvents.sortedBy { df.format(it.from) + "__" + it.title }.joinToString("\n") { generateEventLink(it) }
+        val actual = distinctEvents.sortedBy { df.format(it.from) + "__" + it.title }
+            .joinToString("\n") { generateEventLink(it) }
         FileWriter(System.getProperty("user.dir") + "/docs/ics/events.ics").use { out ->
             out.write(createIcsForMonth("Out In The Open", events))
         }
@@ -193,9 +203,335 @@ class IcalGeneratorTest {
         return calendarWithCodeforEvents.toString()
     }
 
+    private fun createDecember2026Events(): List<Event> {
+        val events = mutableListOf<Event>()
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 1, 9, 0, 0),
+                to = LocalDateTime.of(2026, 12, 1, 13, 0, 0),
+                location = Location(
+                    name = "Humboldt-Universität zu Berlin, Hauptgebäude",
+                    street = "Unter den Linden",
+                    houseNumber = "6",
+                    zipCode = "10117",
+                    city = "Berlin",
+                    lon = 13.392920199999999,
+                    lat = 52.5183402
+                ),
+                title = "20. Netzwerktreffen Forschungsdatenmanagement Berlin-Brandenburg",
+                link = "https://www.cms.hu-berlin.de/de/dl/dataman/news/netzwerktreffen-berlin-brandenburg"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 1, 10, 0, 0),
+                to = LocalDateTime.of(2026, 12, 1, 11, 0, 0),
+                location = Location(online = true),
+                title = "Civic Coding Impuls-Café: Civic Policy Radar – KI-Einblicke vom Accelerator-Tandem",
+                link = "https://caritas-digital.de/landing/termine/impuls-cafe-datenki-ki-monitoring-sozialpolitischer-debatten/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 1, 20, 0, 0),
+                to = LocalDateTime.of(2026, 12, 1, 22, 0, 0),
+                location = Location(
+                    name = "c-base",
+                    street = "Rungestraße",
+                    houseNumber = "20",
+                    zipCode = "10179",
+                    city = "Berlin",
+                    online = true,
+                    lat = 52.5129735,
+                    lon = 13.4201313
+                ),
+                title = "162. Netzpolitischer Abend",
+                link = "https://digitalegesellschaft.de/2026/11/162-netzpolitischer-abend/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 2, 19, 31, 0),
+                to = LocalDateTime.of(2026, 12, 2, 19, 31, 0),
+                location = Location(
+                    online = true,
+                    onlineLink = "https://bits-und-baeume.org/bbb/community"
+                ),
+                title = "Bits und Bäume Community Treffen",
+                link = "https://bits-und-baeume.org/termine/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 2, 10, 0, 0),
+                to = LocalDateTime.of(2026, 12, 2, 16, 45, 0),
+                location = Location(
+                    name = "Bibliotheca Albertina",
+                    street = "Beethovenstraße",
+                    houseNumber = "6",
+                    zipCode = "04107",
+                    city = "Leipzig",
+                    online = false,
+                    lon = 12.3682587,
+                    lat = 51.3324928,
+                ),
+                title = "Digital Humanities Day Leipzig 2026",
+                link = "https://fdhl.info/veranstaltungen/digital-humanities-day-leipzig/dhdl26/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 3, 11, 30, 0),
+                to = LocalDateTime.of(2026, 12, 4, 14, 0, 0),
+                location = Location(
+                    name = "Meißnerhaus, Herzog August Bibliothek",
+                    street = "Schloßplatz",
+                    houseNumber = "2",
+                    zipCode = "38304",
+                    city = "Wolfenbüttel",
+                    online = true,
+                    lat = 52.1626483,
+                    lon = 10.5323196
+                ),
+                title = "Ideen, Praxis, Wirkung: Digitale Editionen als Publikationen im Diamond Open Access",
+                link = "https://diamond-open-access.de/workshop-digitale-editionen-im-diamond-open-access/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 3, 10, 0, 0),
+                to = LocalDateTime.of(2026, 12, 3, 12, 0, 0),
+                location = Location(online = true),
+                title = "SODa Ausblick 2026-2028",
+                link = "https://sammlungen.io/events/soda-ausblick-2026-2028"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 4, 10, 0, 0),
+                to = LocalDateTime.of(2026, 12, 3, 18, 30, 0),
+                location = Location(online = true),
+                title = "DS2 Hackathon: Make the Pilot Data Make Sense",
+                link = "https://www.dataspace2.eu/ds2hackathon"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 3, 11, 0, 0),
+                to = LocalDateTime.of(2026, 12, 3, 12, 0, 0),
+                location = Location(online = true),
+                title = "openCode Connect Dezember 2026: KI-Objekterkennung – Open-Source-Software, die mehr kann",
+                link = "https://www.zendis.de/en/newsroom/events/opencode-connect-dezember-2026"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 3, 17, 0, 0),
+                to = LocalDateTime.of(2026, 12, 3, 18, 30, 0),
+                location = Location(online = true),
+                title = "KI im Ehrenamt: KI-Nutzung vereinheitlichen – Leitlinien für die eigene Organisation entwickeln",
+                link = "https://correlaid.org/veranstaltungen/ws-ki-5/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 3, 18, 0, 0),
+                to = LocalDateTime.of(2026, 12, 3, 21, 0, 0),
+                location = Location(
+                    name = "WikiBär Wikipedia",
+                    street = "Köpenicker Straße",
+                    houseNumber = "45",
+                    zipCode = "10179",
+                    city = "Berlin",
+                    lon = 13.439250348721544,
+                    lat = 52.50267706293607
+                ),
+                title = "Jugend editiert",
+                link = "https://www.wikimedia.de/veranstaltungen/jugend-editiert/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 4, 13, 0, 0),
+                to = LocalDateTime.of(2026, 12, 4, 13, 45, 0),
+                location = Location(
+                    online = true,
+                ),
+                title = "Lunch & Learn zur digitalen Kunstgeschichte: Digitale Objektbiografien modellieren (Sarah Wagner)",
+                link = "https://digitale-kunstgeschichte.de/aktuelles/lunch-and-learn-zur-digitalen-kunstgeschichte/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 4, 12, 30, 0),
+                to = LocalDateTime.of(2026, 12, 4, 13, 30, 0),
+                location = Location(
+                    online = true,
+                ),
+                title = "51. Sitzung des IT-Planungsrat – Quick Summary",
+                link = "https://negz.org/event/51-sitzung-des-it-planungsrat-quick-summary/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 4, 18, 30, 0),
+                to = LocalDateTime.of(2026, 12, 4, 22, 0, 0),
+                location = Location(
+                    name = "Nicolaihaus Berlin",
+                    street = "Brüderstraße",
+                    houseNumber = "13",
+                    zipCode = "10178",
+                    city = "Berlin",
+                    lat = 52.5141059,
+                    lon = 13.4029433
+                ),
+                title = "\"Wiki Loves\" – Fotowettbewerbe – Gemeinsame Preisverleihung",
+                link = "https://www.wikimedia.de/veranstaltungen/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 4, 8, 45, 0),
+                to = LocalDateTime.of(2026, 12, 4, 15, 0, 0),
+                location = Location(
+                    name = "Diakonie Deutschland – Evangelisches Werk für Diakonie und Entwicklung e.V.",
+                    street = "Caroline-Michaelis-Str.",
+                    houseNumber = "1",
+                    zipCode = "10115",
+                    city = "Berlin",
+                    lat = 52.5317409,
+                    lon = 13.3852838
+                ),
+                title = "Innovationskongress 2026 – Soziale Innovationen in Caritas und Diakonie",
+                link = "https://vrk-akademie.de/veranstaltung/innovationskongress-2026/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 6, 0, 0, 0),
+                to = LocalDateTime.of(2026, 12, 6, 23, 59, 59),
+                location = Location(online = true),
+                title = "Digital Independence Day",
+                link = "https://di.day"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 8, 0, 0, 0),
+                to = LocalDateTime.of(2026, 12, 8, 23, 59, 59),
+                location = Location(
+                    name = "Alte Nikolaischule",
+                    city = "Leipzig",
+                    lat = 51.3407867,
+                    lon = 12.3783937
+                ),
+                title = "Museen: Digitalisierung, KI, Datenrechte",
+                link = "https://museumsberatung-bayern.de/detail/29-10-2026_gespraechsreihe-des-netzwerks-koloniale-kontexte"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 9, 0, 0, 0),
+                to = LocalDateTime.of(2026, 12, 9, 23, 59, 59),
+                location = Location(online = true),
+                title = "International Business Integrity and Anti-Corruption Conference 2026",
+                link = "https://mastodon.social/@transparency_de/117637101224983374"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 10, 0, 0, 0),
+                to = LocalDateTime.of(2026, 12, 10, 23, 59, 59),
+                location = Location(online = true),
+                title = "Webinarreihe: Mit Informationsfreiheit gegen autoritäre Politik",
+                link = "https://fragdenstaat.de/veranstaltungen/mit-informationsfreiheit-gegen-autoritare-politik/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 11, 10, 0, 0),
+                to = LocalDateTime.of(2026, 12, 11, 11, 15, 0),
+                location = Location(online = true),
+                title = "The EU AI Act in practice: from regulation to implementation",
+                link = "https://data.europa.eu/en/news-events/events/eu-ai-act-practice-regulation-implementation"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 11, 10, 0, 0),
+                to = LocalDateTime.of(2026, 12, 11, 12, 0, 0),
+                location = Location(online = true),
+                title = "Kostenlose Bilder und Co. zur legalen Nachnutzung finden und verwenden (CC-Lizenzen)",
+                link = "https://blogs.fu-berlin.de/open-research-berlin/category/veranstaltungshinweise/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 11, 12, 0, 0),
+                to = LocalDateTime.of(2026, 12, 11, 13, 0, 0),
+                location = Location(online = true),
+                title = "Publizieren ohne Paywall - open-access.network informiert",
+                link = "https://www.mitforschen.org/veranstaltungen/digitale-mittagspause"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 16, 0, 0, 0),
+                to = LocalDateTime.of(2026, 12, 16, 23, 59, 59),
+                location = Location(online = true),
+                title = "\"Be thou still there with me\" – Fachtag zur Archivierung digitaler und multimedialer Produktionen in den darstellenden Künsten",
+                link = "https://www.performing-arts.eu/de/news/newsstream/savethedate-fachtag-archivierung-digitaler-multimedialer-produktionen-darstellende-k%C3%BCnste/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 17, 9, 15, 0),
+                to = LocalDateTime.of(2026, 12, 17, 17, 0, 0),
+                location = Location(
+                    name = "Universitätsclub Bonn",
+                    street = "Konviktstraße",
+                    houseNumber = "9",
+                    zipCode = "53113",
+                    city = "Bonn",
+                    online = true,
+                    lat = 50.7353586,
+                    lon = 7.1065031
+                ),
+                title = "Where2B - Die Open-Source-GIS-Konferenz",
+                link = "https://where2b-conference.com"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 17, 19, 0, 0),
+                to = LocalDateTime.of(2026, 12, 17, 21, 0, 0),
+                location = Location(online = true),
+                title = "Jugend editiert (online)",
+                link = "https://www.wikimedia.de/veranstaltungen/jugend-editiert/"
+            )
+        )
+        events.add(
+            Event(
+                from = LocalDateTime.of(2026, 12, 27, 10, 30, 0),
+                to = LocalDateTime.of(2026, 12, 30, 18, 30, 0),
+                location = Location(
+                    name = "Hamburg Messe",
+                    street = "Messeplatz",
+                    houseNumber = "1",
+                    zipCode = "20357",
+                    city = "Hamburg",
+                    lat = 53.5631705,
+                    lon = 9.9754858,
+                    online = true
+                ),
+                title = "40C3",
+                link = "https://fahrplan.events.ccc.de/congress/2026/fahrplan/"
+            )
+        )
+        return events
+    }
+
     private fun createNovember2026Events(): List<Event> {
-        // 24.11.: https://kompetenz-wasser.de/de/newsroom/veranstaltungen/wasserwerkstatt-smartwater
-        //
         val events = mutableListOf<Event>()
         events.add(
             Event(
@@ -968,46 +1304,6 @@ class IcalGeneratorTest {
                 link = "https://www.prototypefund.de/events/demo-day-jahrgang-02"
             )
         )
-        events.add(
-            Event(
-                from = LocalDateTime.of(2026, 12, 2, 10, 0, 0),
-                to = LocalDateTime.of(2026, 12, 2, 16, 45, 0),
-                location = Location(
-                    name = "Bibliotheca Albertina",
-                    street = "Beethovenstraße",
-                    houseNumber = "6",
-                    zipCode = "04107",
-                    city = "Leipzig",
-                    online = false,
-                    lon = 12.3682587,
-                    lat = 51.3324928,
-                ),
-                title = "Digital Humanities Day Leipzig 2026",
-                link = "https://fdhl.info/veranstaltungen/digital-humanities-day-leipzig/dhdl26/"
-            )
-        )
-        events.add(
-            Event(
-                from = LocalDateTime.of(2026, 12, 4, 13, 0, 0),
-                to = LocalDateTime.of(2026, 12, 4, 13, 45, 0),
-                location = Location(
-                    online = true,
-                ),
-                title = "Lunch & Learn zur digitalen Kunstgeschichte: Digitale Objektbiografien modellieren (Sarah Wagner)",
-                link = "https://digitale-kunstgeschichte.de/aktuelles/lunch-and-learn-zur-digitalen-kunstgeschichte/"
-            )
-        )
-        events.add(
-            Event(
-                from = LocalDateTime.of(2026, 12, 4, 12, 30, 0),
-                to = LocalDateTime.of(2026, 12, 4, 13, 30, 0),
-                location = Location(
-                    online = true,
-                ),
-                title = "51. Sitzung des IT-Planungsrat – Quick Summary",
-                link = "https://negz.org/event/51-sitzung-des-it-planungsrat-quick-summary/"
-            )
-        )
         return events
     }
 
@@ -1745,7 +2041,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2026, 9, 3, 9, 0, 0),
-                to = LocalDateTime.of(2026, 9, 3, 13, 0,0),
+                to = LocalDateTime.of(2026, 9, 3, 13, 0, 0),
                 location = Location(
                     online = true
                 ),
@@ -1837,7 +2133,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2026, 9, 4, 9, 0, 0),
-                to = LocalDateTime.of(2026, 9, 4, 13, 0,0),
+                to = LocalDateTime.of(2026, 9, 4, 13, 0, 0),
                 location = Location(
                     online = true
                 ),
@@ -2169,7 +2465,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2026, 9, 18, 10, 0, 0),
-                to = LocalDateTime.of(2026, 9, 18, 11, 30,0),
+                to = LocalDateTime.of(2026, 9, 18, 11, 30, 0),
                 location = Location(
                     online = true
                 ),
@@ -2225,7 +2521,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2026, 9, 19, 10, 0, 0),
-                to = LocalDateTime.of(2026, 9, 20, 18, 0,0),
+                to = LocalDateTime.of(2026, 9, 20, 18, 0, 0),
                 location = Location(
                     name = "CIC Berlin",
                     street = "Jordanstraße",
@@ -2448,7 +2744,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2026, 9, 25, 12, 0, 0),
-                to = LocalDateTime.of(2026, 9, 25, 13, 0,0),
+                to = LocalDateTime.of(2026, 9, 25, 13, 0, 0),
                 location = Location(
                     online = true
                 ),
@@ -2477,7 +2773,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2026, 9, 25, 18, 0, 0),
-                to = LocalDateTime.of(2026, 9, 25, 20, 0,0),
+                to = LocalDateTime.of(2026, 9, 25, 20, 0, 0),
                 location = Location(
                     name = "Bielefelder Hechelei",
                     street = "Ravensberger Park",
@@ -3040,7 +3336,7 @@ class IcalGeneratorTest {
                     lat = 48.77162885652271,
                     lon = 13.457468561517288,
 
-                    ),
+                ),
                 title = "VVoid Camp 2026",
                 link = "https://www.vvoid.camp"
             )
@@ -3198,7 +3494,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2026, 6, 10, 10, 0, 0),
-                to = LocalDateTime.of(2026, 6, 11, 16, 0,0),
+                to = LocalDateTime.of(2026, 6, 11, 16, 0, 0),
                 location = Location(
                     name = "bUm – Raum für solidarisches Miteinander",
                     street = "Paul-Lincke-Ufer",
@@ -3215,7 +3511,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2026, 6, 1, 10, 0, 0),
-                to = LocalDateTime.of(2026, 6, 5, 12, 0,0),
+                to = LocalDateTime.of(2026, 6, 5, 12, 0, 0),
                 location = Location(
                     name = "Neues Rathaus",
                     street = "Martin-Luther-Ring",
@@ -4173,7 +4469,7 @@ class IcalGeneratorTest {
         )
         events.add(
             Event(
-                from = LocalDateTime.of(2026, 5, 7  , 18, 0, 0),
+                from = LocalDateTime.of(2026, 5, 7, 18, 0, 0),
                 to = LocalDateTime.of(2026, 5, 7, 21, 0, 0),
                 location = Location(
                     name = "WikiBär Wikipedia",
@@ -4190,7 +4486,7 @@ class IcalGeneratorTest {
         )
         events.add(
             Event(
-                from = LocalDateTime.of(2026, 5, 7  , 12, 30, 0),
+                from = LocalDateTime.of(2026, 5, 7, 12, 30, 0),
                 to = LocalDateTime.of(2026, 5, 7, 14, 0, 0),
                 location = Location(
                     name = "Zentralbibliothek",
@@ -4218,7 +4514,7 @@ class IcalGeneratorTest {
         )
         events.add(
             Event(
-                from = LocalDateTime.of(2026, 5, 13  , 8, 30, 0),
+                from = LocalDateTime.of(2026, 5, 13, 8, 30, 0),
                 to = LocalDateTime.of(2026, 5, 13, 18, 0, 0),
                 location = Location(
                     name = "Kontor Eventhalle",
@@ -4235,7 +4531,7 @@ class IcalGeneratorTest {
         )
         events.add(
             Event(
-                from = LocalDateTime.of(2026, 5, 6  , 16, 0, 0),
+                from = LocalDateTime.of(2026, 5, 6, 16, 0, 0),
                 to = LocalDateTime.of(2026, 5, 6, 18, 0, 0),
                 location = Location(
                     name = "Retro Computing Lab",
@@ -5994,7 +6290,7 @@ class IcalGeneratorTest {
         )
         events.add(
             Event(
-                from = LocalDateTime.of(2025, 12, 3, 18, 0 , 0),
+                from = LocalDateTime.of(2025, 12, 3, 18, 0, 0),
                 to = LocalDateTime.of(2025, 12, 3, 19, 30, 0),
                 location = Location(
                     name = "Science Schaufenster",
@@ -6160,7 +6456,7 @@ class IcalGeneratorTest {
         )
         events.add(
             Event(
-                from = LocalDateTime.of(2025, 12, 18, 9, 15 , 0),
+                from = LocalDateTime.of(2025, 12, 18, 9, 15, 0),
                 to = LocalDateTime.of(2025, 12, 18, 17, 0, 0),
                 location = Location(
                     name = "Universitätsclub Bonn",
@@ -8049,7 +8345,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2025, 9, 27, 10, 0, 0),
-                to = LocalDateTime.of(2025, 9, 28, 18, 0,0),
+                to = LocalDateTime.of(2025, 9, 28, 18, 0, 0),
                 location = Location(
                     name = "bUm – Raum für solidarisches Miteinander",
                     street = "Paul-Lincke-Ufer",
@@ -8725,7 +9021,7 @@ class IcalGeneratorTest {
             Event(
                 from = LocalDateTime.of(2025, 7, 15, 16, 0, 0),
                 to = LocalDateTime.of(2025, 7, 15, 17, 30, 0),
-                location = Location(online=true),
+                location = Location(online = true),
                 title = "energieXchange | Bürger:innenenergie – Power to the People ",
                 link = "https://qlee.idloom.events/energieXchange-B%C3%BCrgerenergie"
             )
@@ -8780,7 +9076,7 @@ class IcalGeneratorTest {
                     lat = 48.77162885652271,
                     lon = 13.457468561517288,
 
-                    ),
+                ),
                 title = "VVoid Camp 2025",
                 link = "https://www.vvoid.camp"
             )
@@ -8918,7 +9214,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2025, 6, 4, 10, 0, 0),
-                to = LocalDateTime.of(2025, 6, 5, 16, 0,0),
+                to = LocalDateTime.of(2025, 6, 5, 16, 0, 0),
                 location = Location(
                     name = "bUm – Raum für solidarisches Miteinander",
                     street = "Paul-Lincke-Ufer",
@@ -8935,7 +9231,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2025, 6, 10, 10, 0, 0),
-                to = LocalDateTime.of(2025, 6, 13, 22, 0,0),
+                to = LocalDateTime.of(2025, 6, 13, 22, 0, 0),
                 location = Location(
                     name = "Neues Rathaus",
                     street = "Martin-Luther-Ring",
@@ -9135,7 +9431,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2025, 6, 11, 18, 0, 0),
-                to = LocalDateTime.of(2025, 6, 11   , 19, 0, 0),
+                to = LocalDateTime.of(2025, 6, 11, 19, 0, 0),
                 location = Location(
                     online = true
                 ),
@@ -9677,7 +9973,7 @@ class IcalGeneratorTest {
         events.add(
             Event(
                 from = LocalDateTime.of(2025, 5, 18, 11, 0, 0),
-                to = LocalDateTime.of(2025, 5, 18   , 18, 0, 0),
+                to = LocalDateTime.of(2025, 5, 18, 18, 0, 0),
                 location = Location(
                     name = "Am Karlsruher Schloss und stadtweit",
                     street = "Schlossbezirk",
@@ -11411,7 +11707,7 @@ class IcalGeneratorTest {
                 to = LocalDateTime.of(2024, 12, 12, 17, 0, 0),
                 location = Location(
                     name = "Universitätsclub Bonn",
-                        street = "Konviktstraße",
+                    street = "Konviktstraße",
                     houseNumber = "9",
                     zipCode = "53113",
                     city = "Bonn",
@@ -11832,7 +12128,8 @@ class IcalGeneratorTest {
             .withProperty(location)
         if (event.location.lat != null && event.location.lon != null) {
             val geo = net.fortuna.ical4j.model.property.Geo(
-                BigDecimal.valueOf(event.location.lat), BigDecimal.valueOf(event.location.lon))
+                BigDecimal.valueOf(event.location.lat), BigDecimal.valueOf(event.location.lon)
+            )
             vevent = vevent.withProperty(geo)
         }
         return vevent.fluentTarget as CalendarComponent
@@ -11840,7 +12137,8 @@ class IcalGeneratorTest {
 
     private fun recurrentEventsMap(): Map<String, Event> {
         val events = mutableMapOf<String, Event>()
-        events.put("Berlin",
+        events.put(
+            "Berlin",
             Event(
                 from = LocalDateTime.of(2025, 7, 21, 19, 0, 0),
                 to = LocalDateTime.of(2025, 7, 21, 22, 0, 0),
@@ -11855,7 +12153,8 @@ class IcalGeneratorTest {
                 link = "https://www.meetup.com/ok-lab-berlin"
             )
         )
-        events.put("Bielefeld",
+        events.put(
+            "Bielefeld",
             Event(
                 from = LocalDateTime.of(2026, 9, 3, 18, 30, 0),
                 to = LocalDateTime.of(2026, 9, 3, 21, 0, 0),
@@ -11872,7 +12171,8 @@ class IcalGeneratorTest {
                 link = "https://codefor.de/bielefeld/"
             )
         )
-        events.put("Flensburg",
+        events.put(
+            "Flensburg",
             Event(
                 from = LocalDateTime.of(2026, 9, 2, 18, 0, 0),
                 to = LocalDateTime.of(2026, 9, 2, 21, 0, 0),
@@ -11889,7 +12189,8 @@ class IcalGeneratorTest {
                 link = "https://codefor.de/flensburg/"
             )
         )
-        events.put("Heilbronn",
+        events.put(
+            "Heilbronn",
             Event(
                 from = LocalDateTime.of(2026, 9, 3, 18, 30, 0),
                 to = LocalDateTime.of(2026, 9, 3, 23, 55, 0),
@@ -11906,7 +12207,8 @@ class IcalGeneratorTest {
                 link = "https://codefor.de/heilbronn/"
             )
         )
-        events.put("Karlsruhe",
+        events.put(
+            "Karlsruhe",
             Event(
                 from = LocalDateTime.of(2026, 9, 15, 19, 0, 0),
                 to = LocalDateTime.of(2026, 9, 15, 21, 0, 0),
@@ -11921,7 +12223,8 @@ class IcalGeneratorTest {
                 link = "https://ok-lab-karlsruhe.de/mitmachen/#schedule"
             )
         )
-        events.put("Köln",
+        events.put(
+            "Köln",
             Event(
                 from = LocalDateTime.of(2026, 9, 7, 19, 0, 0),
                 to = LocalDateTime.of(2026, 9, 7, 22, 0, 0),
@@ -11938,7 +12241,8 @@ class IcalGeneratorTest {
                 link = "https://www.meetup.com/de-DE/codeforcologne/"
             )
         )
-        events.put("Leipzig",
+        events.put(
+            "Leipzig",
             Event(
                 from = LocalDateTime.of(2026, 9, 2, 19, 0, 0),
                 to = LocalDateTime.of(2026, 9, 2, 22, 0, 0),
@@ -11955,7 +12259,8 @@ class IcalGeneratorTest {
                 link = "https://www.meetup.com/de-DE/oklab-leipzig/"
             )
         )
-        events.put("Münster",
+        events.put(
+            "Münster",
             Event(
                 from = LocalDateTime.of(2026, 9, 8, 19, 30, 0),
                 to = LocalDateTime.of(2026, 9, 8, 22, 0, 0),
@@ -11972,7 +12277,8 @@ class IcalGeneratorTest {
                 link = "https://www.meetup.com/de-DE/code-for-munster/"
             )
         )
-        events.put("Niederrhein",
+        events.put(
+            "Niederrhein",
             Event(
                 from = LocalDateTime.of(2026, 9, 1, 20, 0, 0),
                 to = LocalDateTime.of(2026, 9, 1, 22, 0, 0),
@@ -11981,7 +12287,8 @@ class IcalGeneratorTest {
                 link = "https://www.codeforniederrhein.de/termine/"
             )
         )
-        events.put("temporärhaus",
+        events.put(
+            "temporärhaus",
             Event(
                 from = LocalDateTime.of(2026, 9, 7, 19, 30, 0),
                 to = LocalDateTime.of(2026, 9, 7, 22, 0, 0),
